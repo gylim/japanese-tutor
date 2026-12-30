@@ -1,0 +1,5 @@
+# Generated / binary files: keep diffs and language statistics clean.
+assets/readings.json linguist-generated=true -diff
+*.woff2 binary
+*.jpg binary
+*.webp binary

@@ -1,0 +1,11 @@
+assets/readings.json is derived from JMdict.
+
+JMdict is the property of the Electronic Dictionary Research and Development Group (EDRDG) and is used in
+conformance with the Group's licence: Creative Commons Attribution-ShareAlike 4.0 International
+(https://creativecommons.org/licenses/by-sa/4.0/). See https://www.edrdg.org/edrdg/licence.html and
+https://www.edrdg.org/jmdict/j_jmdict.html.
+
+The data was taken from the "jmdict-eng" JSON release of jmdict-simplified
+(https://github.com/scriptin/jmdict-simplified, also CC BY-SA 4.0), then reduced by scripts/build-reading-index.mjs
+to the kanji spellings, their preferred reading, and a few ranking flags. This reduced file is a derivative work and is
+therefore also released under CC BY-SA 4.0.

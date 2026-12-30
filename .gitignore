@@ -1,0 +1,12 @@
+node_modules/
+.DS_Store
+evals/.cache/
+evals/results/
+dist/
+.claude/
+.wrangler/
+
+spike/
+.dev.vars
+.env
+.env.*
