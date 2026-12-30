@@ -45,7 +45,7 @@ const NOT_FOUND = `<!doctype html><html lang="en"><head><meta charset="utf-8"><t
 
 export function buildStatic({ root = ROOT, out = path.join(root, "dist", "site"), dryRun = false, log = console.log } = {}) {
   const files = publicFiles(root);
-  const required = ["index.html", "styles.css", "src/app.js", "assets/readings.json", "assets/garden.jpg", "assets/login-bg.webp"];
+  const required = ["index.html", "favicon.ico", "styles.css", "src/app.js", "assets/readings.json", "assets/garden.jpg", "assets/login-bg.webp"];
   const missing = required.filter((f) => !files.includes(f));
   if (missing.length) throw new Error(`Missing files the app needs: ${missing.join(", ")}`);
   const findings = files.flatMap((f) => findKeys(f, fs.readFileSync(path.join(root, f))));

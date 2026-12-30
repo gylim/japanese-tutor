@@ -29,8 +29,8 @@ test("server.js re-exports the shared policy, unchanged", () => {
 });
 
 test("the allow-list publishes the licence notices and still refuses everything else", () => {
-  for (const ok of ["/index.html", "/styles.css", "/src/app.js", "/assets/readings.json", "/assets/garden.jpg", "/assets/login-bg.webp", "/assets/JMDICT-LICENSE.txt", "/assets/OFL-HankenGrotesk.txt", "/assets/OFL-ShipporiMincho.txt"]) assert.ok(ALLOW.test(ok), ok);
-  for (const no of ["/assets/OFL.txt", "/assets/other.txt", "/server.js", "/package.json", "/tests/server.test.mjs", "/evals/run.mjs", "/.git/config", "/.claude/settings.json", "/functions/_middleware.js", "/wrangler.toml", "/src/", "/src/a/b.js", "/dist/site/index.html", "/_headers"]) assert.equal(ALLOW.test(no), false, no);
+  for (const ok of ["/index.html", "/styles.css", "/src/app.js", "/favicon.ico", "/assets/readings.json", "/assets/garden.jpg", "/assets/login-bg.webp", "/assets/JMDICT-LICENSE.txt", "/assets/OFL-HankenGrotesk.txt", "/assets/OFL-ShipporiMincho.txt"]) assert.ok(ALLOW.test(ok), ok);
+  for (const no of ["/assets/OFL.txt", "/assets/other.txt", "/assets/favicon.ico", "/favicon.png", "/server.js", "/package.json", "/tests/server.test.mjs", "/evals/run.mjs", "/.git/config", "/.claude/settings.json", "/functions/_middleware.js", "/wrangler.toml", "/src/", "/src/a/b.js", "/dist/site/index.html", "/_headers"]) assert.equal(ALLOW.test(no), false, no);
 });
 
 test("function: the CSP follows ?provider=, unknown values get the default, security headers are on", async () => {
@@ -81,7 +81,7 @@ test("static build: exactly the allow-listed files, plus _headers, _routes.json 
   const walk = (d, rel = "") => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const r = rel ? `${rel}/${e.name}` : e.name; e.isDirectory() ? walk(path.join(d, e.name), r) : written.push(r); } };
   walk(out);
   assert.deepEqual(written.filter((f) => !["_headers", "_routes.json", "404.html"].includes(f)).sort(), files);
-  for (const must of ["index.html", "assets/garden.jpg", "assets/login-bg.webp", "assets/readings.json", "assets/JMDICT-LICENSE.txt", "assets/OFL-ShipporiMincho.txt", "assets/OFL-HankenGrotesk.txt", "src/app.js", "vendor/anthropic-sdk.js", "tutor-prompt.md", "scenarios.md"]) assert.ok(written.includes(must), must);
+  for (const must of ["index.html", "favicon.ico", "assets/garden.jpg", "assets/login-bg.webp", "assets/readings.json", "assets/JMDICT-LICENSE.txt", "assets/OFL-ShipporiMincho.txt", "assets/OFL-HankenGrotesk.txt", "src/app.js", "vendor/anthropic-sdk.js", "tutor-prompt.md", "scenarios.md"]) assert.ok(written.includes(must), must);
   for (const w of written) {
     assert.ok(["_headers", "_routes.json", "404.html"].includes(w) || ALLOW.test(`/${w}`), `${w} is public`);
     assert.doesNotMatch(w, /^(tests|evals|spike|dist|\.git|\.claude|functions|scripts)\//, w);

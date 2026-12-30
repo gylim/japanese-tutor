@@ -18,30 +18,43 @@ test("LICENSE is MIT and package.json says so", () => {
 
 test("NOTICE.md covers every third-party part and the AI-generated artwork", () => {
   const n = read("NOTICE.md");
-  for (const must of ["JMdict", "CC BY-SA 4.0", "Hanken Grotesk", "Shippori Mincho", "SIL Open Font License", "@anthropic-ai/sdk", "AI-generated", "garden.jpg", "login-bg.webp", "same MIT licence"]) assert.ok(n.includes(must), must);
+  for (const must of ["JMdict", "CC BY-SA 4.0", "Hanken Grotesk", "Shippori Mincho", "SIL Open Font License", "Noto Emoji", "Apache License 2.0", "@anthropic-ai/sdk", "AI-generated", "garden.jpg", "login-bg.webp", "same MIT licence"]) assert.ok(n.includes(must), must);
   for (const f of ["JMDICT-LICENSE.txt", "OFL-HankenGrotesk.txt", "OFL-ShipporiMincho.txt"]) assert.ok(fs.existsSync(path.join(ROOT, "assets", f)), f);
   assert.match(read("README.md"), /AI-generated/);
 });
 
 test("SECURITY.md explains key handling and private reporting", () => {
   const s = read("SECURITY.md");
-  assert.match(s, /in memory only/);
+  assert.match(s, /memory only/);
   assert.match(s, /Report a vulnerability/);
 });
 
-test("Cloudflare Git settings in the README match package.json, wrangler.toml and .node-version", () => {
-  const readme = read("README.md");
+test("Cloudflare Git settings documented in wrangler.toml match package.json and .node-version", () => {
   const toml = read("wrangler.toml");
   const name = /^name = "([a-z0-9-]+)"/m.exec(toml)[1];
   const out = /^pages_build_output_dir = "([^"]+)"/m.exec(toml)[1];
   assert.equal(pkg.scripts["build:static"], "node scripts/build-static.mjs");
-  assert.ok(readme.includes(`| Project name | \`${name}\``), "project name");
-  assert.ok(readme.includes(`| Build command | \`npm run build:static\``), "build command");
-  assert.ok(readme.includes(`| Build output directory | \`${out}\``), "output directory");
-  assert.ok(readme.includes("| Production branch | `main`"));
+  assert.ok(toml.includes(`Project name \`${name}\``), "project name");
+  assert.ok(toml.includes("build command `npm run build:static`"), "build command");
+  assert.ok(toml.includes(`build output directory \`${out}\``), "output directory");
+  assert.ok(toml.includes("production branch `main`"));
   assert.match(read(".node-version").trim(), /^22$/);
   assert.ok(fs.existsSync(path.join(ROOT, "functions", "_middleware.js")), "Pages finds functions/ at the repo root");
   assert.match(read(".gitignore"), /^dist\/$/m, "the build output is produced on Cloudflare, not committed");
+});
+
+test("the README is for end users: no deployment or packaging instructions, and it points to the other documents", () => {
+  const r = read("README.md");
+  for (const gone of ["wrangler", "Cloudflare", "build:static", "npm run package", "Deploy from", "Sharing a copy", "Deploying"]) assert.ok(!r.includes(gone), gone);
+  for (const must of ["## What it does", "## Known limitations", "TECHNICAL.md", "SECURITY.md", "NOTICE.md", "AI-generated"]) assert.ok(r.includes(must), must);
+  assert.ok(read("TECHNICAL.md").includes("README.md"));
+  assert.ok(!read("TECHNICAL.md").includes("wrangler"), "technical notes are about the app, not the maintainer's hosting");
+});
+
+test("SECURITY.md holds the key-protection table", () => {
+  const s = read("SECURITY.md");
+  for (const must of ["## Your API key: what protects it", "Per-provider network lock", "Memory only", "What it cannot protect against"]) assert.ok(s.includes(must), must);
+  assert.ok(!read("README.md").includes("| Layer |"), "the table moved out of the README");
 });
 
 test("CI runs the tests and the static build with read-only permissions and no secrets", () => {

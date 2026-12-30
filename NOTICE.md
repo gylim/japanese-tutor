@@ -7,6 +7,10 @@ material below, which keeps its own terms.
 `assets/garden.jpg` and `assets/login-bg.webp` are AI-generated images, made using existing images as a reference for
 style. They are offered under the same MIT licence as the code.
 
+## Favicon
+`favicon.ico` is the Tokyo Tower emoji (U+1F5FC) from **Noto Emoji** by Google, resized to 16, 32, 48 and 64 px. The
+image resources of Noto Emoji are under the Apache License 2.0 (<https://github.com/googlefonts/noto-emoji>).
+
 ## Reading dictionary: JMdict
 `assets/readings.json` is derived from JMdict, the property of the Electronic Dictionary Research and Development
 Group (EDRDG), used under the Creative Commons Attribution-ShareAlike 4.0 licence. The derived file therefore stays under

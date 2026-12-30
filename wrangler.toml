@@ -1,5 +1,10 @@
 # Cloudflare Pages. Build the folder first with `npm run build:static`, then:
 #   npx wrangler pages deploy
+#
+# Connecting a GitHub repository instead (Cloudflare dashboard > Workers & Pages > Create > Pages > Connect to Git):
+#   Project name `japanese-tutor` (must match `name` below), production branch `main`, framework preset None,
+#   build command `npm run build:static`, build output directory `dist/site`, root directory blank, no env variables.
+#   A project created with `wrangler pages deploy` cannot be converted to Git (or back): create a new project.
 name = "japanese-tutor"
 pages_build_output_dir = "dist/site"
 compatibility_date = "2026-12-01"

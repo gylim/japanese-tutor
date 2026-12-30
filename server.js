@@ -24,6 +24,7 @@ const TYPES = {
   ".jpg": "image/jpeg",
   ".json": "application/json; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
+  ".ico": "image/x-icon",
 };
 
 // The policy, headers and allow-list live in src/headers.js (shared with the Cloudflare Pages function).

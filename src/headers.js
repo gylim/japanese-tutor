@@ -5,7 +5,7 @@ import { PROVIDERS, ALL_ORIGINS, providerFromSearch } from "./providers.js";
 // Only these paths are ever served. No directory listing, no dotfiles, no tests, no .claude.
 // The three .txt files are the licence notices for the fonts and the dictionary, published alongside them.
 export const ALLOW =
-  /^\/(index\.html|styles\.css|tutor-prompt\.md|scenarios\.md|src\/[a-z0-9-]+\.js|vendor\/anthropic-sdk\.js|assets\/(?:[A-Za-z0-9-]+\.(?:svg|woff2|webp|jpg)|readings\.json|JMDICT-LICENSE\.txt|OFL-HankenGrotesk\.txt|OFL-ShipporiMincho\.txt))$/;
+  /^\/(index\.html|favicon\.ico|styles\.css|tutor-prompt\.md|scenarios\.md|src\/[a-z0-9-]+\.js|vendor\/anthropic-sdk\.js|assets\/(?:[A-Za-z0-9-]+\.(?:svg|woff2|webp|jpg)|readings\.json|JMDICT-LICENSE\.txt|OFL-HankenGrotesk\.txt|OFL-ShipporiMincho\.txt))$/;
 
 /** CSP allowing network access to 'self' (for tutor-prompt.md / scenarios.md) plus the given origins. */
 export function buildCsp(origins, { frameAncestors = true } = {}) {
