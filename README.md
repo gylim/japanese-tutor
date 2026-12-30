@@ -4,7 +4,7 @@ A practice partner for **conversational business and everyday Japanese**. You ch
 
 It runs in your web browser. There is nothing to sign up for: you bring your own account key from an AI provider (Anthropic Claude, OpenAI, Google Gemini, xAI Grok, Mistral or Perplexity), and your practice history stays on your own computer.
 
-If you don't want to download the repo, you can find the web version hosted at: https://86f5538c.japanese-tutor-90q.pages.dev
+If you don't want to download the repo, you can find the web version hosted at: https://japanese-tutor-90q.pages.dev
 
 ## What it does
 
@@ -30,7 +30,7 @@ Your key is kept in your browser's memory only and is sent to nowhere except you
 
 ## Known limitations
 
-- **You need your own API key, and it costs money.** The app itself is free, but the AI provider charges for each message. The top bar shows an estimate of what you have used (in dollars for Claude; as a token count for the other providers).
+- **You need your own API key, and it costs money.** The app itself is free, but most AI providers charge for each token. The top bar shows an estimate of what you have used (in dollars for Claude; as a token count for the other providers). Google Gemini has a decent free tier for some models, but be prepared for multiple 503 errors.
 - **It needs an internet connection** for the tutor, and a modern browser. Desktop browsers work best; the layout adapts to phones, but the app is mainly designed for a computer.
 - **The AI can be wrong.** The tutor is a language model: it can mis-correct a sentence, explain something poorly, or occasionally drift out of character. Treat it as a practice partner, not a replacement for a teacher or a textbook. Large, recent models work best; some providers' models (for example Perplexity's search models) role-play and correct less well.
 - **Furigana is very good but not perfect.** Readings mostly come from a dictionary. In an early check, roughly one in fifty fully dictionary-read sentences contained a reading that would not be your first choice. **Names are often shown as "?"** because the same kanji can be read several ways. Small furigana is light grey and can be hard to read on some screens.
