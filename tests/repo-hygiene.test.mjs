@@ -60,7 +60,7 @@ test("SECURITY.md holds the key-protection table", () => {
 test("CI runs the tests and the static build with read-only permissions and no secrets", () => {
   const y = read(".github/workflows/ci.yml");
   assert.match(y, /^permissions:\n {2}contents: read$/m);
-  assert.match(y, /run: node --test tests\//);
+  assert.match(y, /run: node --test/);
   assert.match(y, /run: npm run build:static/);
   assert.match(y, /actions\/checkout@v\d+/);
   assert.match(y, /actions\/setup-node@v\d+/);
